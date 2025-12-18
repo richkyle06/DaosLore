@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daoslore.fun - Archive</title> 
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+    <style>
+        /* Enhanced Lore Card Styling */
+        .lore-card {
+            background: #1a1a1a;
+            border: 3px solid #7b1fa2;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .lore-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(123, 31, 162, 0.3);
+        }
+
+        .step-nav {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+            background: #7b1fa2;
+            padding: 0;
+        }
+
+        .step-nav div {
+            padding: 14px 10px;
+            text-align: center;
+            color: white;
+            cursor: pointer;
+            font-weight: 700;
+            font-family: 'VT323', monospace;
+            font-size: 0.95rem;
+            border-right: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.15s ease;
+            background: #7b1fa2;
+            user-select: none;
+            letter-spacing: 0.5px;
+        }
+
+        .step-nav div:last-child {
+            border-right: none;
+        }
+
+        .step-nav div:hover:not(.active-tab) {
+            background: #9c27b0;
+            filter: brightness(1.1);
+        }
+
+        .step-nav div.active-tab {
+            background: #64ffda;
+            color: #2a0a3b;
+            font-weight: bold;
+            box-shadow: inset 0 -4px 0 #00cc99;
+            transform: scale(1.02);
+        }
+
+        .step-content {
+            padding: 20px;
+            min-height: 300px;
+            background: #0f0f0f;
+            color: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .step-content-section {
+            display: none;
+            opacity: 0;
+            width: 100%;
+            animation: fadeInContent 0.4s ease forwards;
+        }
+
+        .step-content-section.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        @keyframes fadeInContent {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Picture Section */
+        .content-pic {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .content-pic img {
+            width: 100%;
+            max-height: 280px;
+            object-fit: cover;
+            border: 3px solid #64ffda;
+            border-radius: 6px;
+            box-shadow: 0 0 20px rgba(100, 255, 218, 0.3);
+        }
+
+        /* Story Section */
+        .content-story {
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-start;
+            width: 100%;
+            padding: 20px;
+            min-height: 300px;
+        }
+
+        .content-story h3 {
+            color: #64ffda;
+            font-family: 'VT323', monospace;
+            font-size: 1.6em;
+            margin: 0 0 15px 0;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .content-story p {
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.98em;
+            line-height: 1.7;
+            color: #d0d0d0;
+            margin: 0;
+        }
+
+        /* Fundraise Section */
+        .content-fundraise {
+            width: 100%;
+            justify-content: center;
+            padding: 30px 20px;
+        }
+
+        .thesis-box {
+            background: linear-gradient(135deg, rgba(100, 255, 218, 0.12) 0%, rgba(123, 31, 162, 0.12) 100%);
+            border: 2px solid #64ffda;
+            border-radius: 8px;
+            padding: 25px;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.98em;
+            line-height: 1.7;
+            color: #b0e8d0;
+            max-width: 90%;
+        }
+
+        .thesis-box strong {
+            color: #64ffda;
+            display: block;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 1px;
+            font-size: 1.05em;
+        }
+
+        /* Success Section */
+        .content-success {
+            width: 100%;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .ath-badge {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff4444 100%);
+            color: white;
+            font-family: 'VT323', monospace;
+            font-size: 2.4em;
+            padding: 25px 45px;
+            text-align: center;
+            border: 3px dashed #64ffda;
+            border-radius: 10px;
+            box-shadow: 0 0 25px rgba(255, 68, 68, 0.5), inset 0 0 15px rgba(0,0,0,0.3);
+            letter-spacing: 1.5px;
+            font-weight: bold;
+        }
+
+        /* Grid Layout for Cards */
+        .dao-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            width: 100%;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .dao-grid {
+                grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dao-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .step-nav {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .step-nav div {
+                font-size: 0.75rem;
+                padding: 10px 5px;
+            }
+
+            .ath-badge {
+                font-size: 1.8em;
+                padding: 20px 30px;
+            }
+
+            .step-content {
+                min-height: 250px;
+                padding: 15px;
+            }
+
+            .content-story {
+                padding: 15px;
+                min-height: 250px;
+            }
+
+            .thesis-box {
+                padding: 15px;
+                font-size: 0.9em;
+            }
+
+            .lore-card {
+                margin-bottom: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .dao-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .step-nav div {
+                font-size: 0.65rem;
+                padding: 8px 4px;
+            }
+
+            .step-content {
+                min-height: 200px;
+            }
+
+            .content-pic img {
+                max-height: 200px;
+            }
+
+            .ath-badge {
+                font-size: 1.4em;
+                padding: 15px 20px;
+            }
+
+            .content-story h3 {
+                font-size: 1.3em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="header-bar">
+            <nav>   
+                <a href="index.html">Home</a>
+                <a href="X.html">X</a>
+                <a href="Community.html">Community</a>
+                <a href="AITools.html">AI Tools </a>  
+                <a href="Lore.html">Lore </a> 
+                <a href="Daoslore.html">Daoslore</a>
+            </nav>
+            <div class="finish-button">SYSTEM ACTIVE</div>
+        </header>
+
+       <main class="main-content">
+    <div class="dao-grid">
+        <!-- Card 1: AI16Z -->
+        <article class="lore-card">
+            <div class="step-nav">
+                <div class="active-tab" onclick="switchStep(this, 'pic')">PIC</div>
+                <div onclick="switchStep(this, 'story')">STORY</div>
+                <div onclick="switchStep(this, 'fundraise')">FUNDRAISE</div>
+                <div onclick="switchStep(this, 'success')">SUCCESS</div>
+            </div>
+
+            <div class="step-content">
+                <div class="step-content-section active content-pic">
+                    <img src="https://via.placeholder.com/500x280/7B1FA2/64FFDA?text=AI16Z" alt="ai16z">
+                </div>
+                <div class="step-content-section content-story">
+                    <h3>The ai16z Vision</h3>
+                    <p>The first AI-managed venture fund, bringing Marc Andreessen's persona to the blockchain. This represents a fundamental shift in how capital allocation can be automated through decentralized intelligence.</p>
+                </div>
+                <div class="step-content-section content-fundraise">
+                    <div class="thesis-box">
+                        <strong>Thesis</strong>
+                        Decentralized AI agents managing capital through community trust. Intelligence becomes the new protocol for venture capital allocation.
+                    </div>
+                </div>
+                <div class="step-content-section content-success">
+                    <div class="ath-badge">ATH: 100x+</div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Card 2: AICC -->
+        <article class="lore-card">
+            <div class="step-nav">
+                <div class="active-tab" onclick="switchStep(this, 'pic')">PIC</div>
+                <div onclick="switchStep(this, 'story')">STORY</div>
+                <div onclick="switchStep(this, 'fundraise')">FUNDRAISE</div>
+                <div onclick="switchStep(this, 'success')">SUCCESS</div>
+            </div>
+
+            <div class="step-content">
+                <div class="step-content-section active content-pic">
+                    <img src="https://via.placeholder.com/500x280/7B1FA2/64FFDA?text=AICC" alt="aicc">
+                </div>
+                <div class="step-content-section content-story">
+                    <h3>AI Culture Collective</h3>
+                    <p>AICC (AI Culture Collective) focuses on decentralized AI development and rewarding builders through GitHub activity. A cultural movement where merit is measured in code contributions.</p>
+                </div>
+                <div class="step-content-section content-fundraise">
+                    <div class="thesis-box">
+                        <strong>Thesis</strong>
+                        $AICC serves as a multi-ecosystem Crypto x AI index, incubating agentic AI infrastructure. Builders earn. Culture shifts. Protocol wins.
+                    </div>
+                </div>
+                <div class="step-content-section content-success">
+                    <div class="ath-badge">ATH: 40x</div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Card 3: L8CAP -->
+        <article class="lore-card">
+            <div class="step-nav">
+                <div class="active-tab" onclick="switchStep(this, 'pic')">PIC</div>
+                <div onclick="switchStep(this, 'story')">STORY</div>
+                <div onclick="switchStep(this, 'fundraise')">FUNDRAISE</div>
+                <div onclick="switchStep(this, 'success')">SUCCESS</div>
+            </div>
+
+            <div class="step-content">
+                <div class="step-content-section active content-pic">
+                    <img src="https://via.placeholder.com/500x280/7B1FA2/64FFDA?text=L8CAP" alt="l8cap">
+                </div>
+                <div class="step-content-section content-story">
+                    <h3>The Power of Late</h3>
+                    <p>L8CAP rejects early adopter privilege. They embrace digital sovereignty and the "LATE" movement culture. Being early is overrated. Being right is forever.</p>
+                </div>
+                <div class="step-content-section content-fundraise">
+                    <div class="thesis-box">
+                        <strong>Thesis</strong>
+                        "1000X is FUD." Strategy: Extremely Late. Focuses on blue-chip culture coins. Patience becomes the competitive advantage.
+                    </div>
+                </div>
+                <div class="step-content-section content-success">
+                    <div class="ath-badge">ATH: 420 SOL Fund</div>
+                </div>
+            </div>
+        </article>
+    </div>
+       </main>
+
+        <footer class="site-footer">
+            <p>© 2025 DAOLORE. Lore Is Protocol. </p>
+        </footer>
+    </div>
+    
+    <script>
+        function switchStep(tabElement, stepName) {
+            const card = tabElement.closest('.lore-card');
+            
+            // Remove active class from all tabs in this card
+            card.querySelectorAll('.step-nav div').forEach(t => t.classList.remove('active-tab'));
+            tabElement.classList.add('active-tab');
+
+            // Hide all sections in this card
+            card.querySelectorAll('.step-content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show the target section
+            const targetSection = card.querySelector(`.content-${stepName}`);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Make sure first tab is active on load
+            document.querySelectorAll('.lore-card').forEach(card => {
+                // Ensure PIC is the first active section
+                card.querySelectorAll('.step-content-section').forEach(sec => {
+                    sec.classList.remove('active');
+                });
+                const firstSection = card.querySelector('.content-pic');
+                if (firstSection) {
+                    firstSection.classList.add('active');
+                }
+            });
+        });
+
+        // Make function accessible globally
+        window.switchStep = switchStep;
+    </script>
+</body>
+</html>
